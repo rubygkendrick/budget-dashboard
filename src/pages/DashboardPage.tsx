@@ -3,6 +3,16 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import AppTitle from '../components/AppTitle';
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from 'recharts';
 
 interface Transaction {
   id: string;
@@ -34,15 +44,22 @@ export default function DashboardPage() {
   const { user, token } = useAuth();
   const navigate = useNavigate();
   const [data, setData] = useState<DashboardData | null>(null);
+  const [incomeExpenses, setIncomeExpenses] = useState<{ month: string; income: number; expense: number }[]>([]);
 
   useEffect(() => {
     async function fetchDashboard() {
       try {
-        const res = await fetch('http://localhost:5000/api/dashboard', {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const json = await res.json();
+        const [res, ieRes] = await Promise.all([
+          fetch('http://localhost:5000/api/dashboard', {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+          fetch('http://localhost:5000/api/reports/income-vs-expenses', {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
+        ]);
+        const [json, ieData] = await Promise.all([res.json(), ieRes.json()]);
         setData(json);
+        setIncomeExpenses(ieData);
       } catch {
         console.error('Failed to fetch dashboard data');
       }
@@ -81,7 +98,30 @@ export default function DashboardPage() {
           <p style={styles.cardMeta}>This month</p>
         </div>
       </div>
-
+      {/* Income vs Expenses Chart */}
+      <div style={styles.section}>
+        <div style={styles.sectionHeader}>
+          <h3 style={styles.sectionTitle}>Income vs Expenses</h3>
+          <button style={styles.viewAll} onClick={() => navigate('/reports')}>View All</button>
+        </div>
+        {incomeExpenses.length === 0 ? (
+          <p style={styles.empty}>No transaction data yet.</p>
+        ) : (
+          <div style={styles.chartCard}>
+            <ResponsiveContainer width="100%" height={250}>
+              <LineChart data={incomeExpenses}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#333" />
+                <XAxis dataKey="month" stroke="#888" />
+                <YAxis stroke="#888" />
+                <Tooltip contentStyle={{ backgroundColor: '#1a1a1a', border: '1px solid #333' }} />
+                <Legend />
+                <Line type="monotone" dataKey="income" stroke="#39ff14" strokeWidth={2} dot={{ fill: '#39ff14' }} />
+                <Line type="monotone" dataKey="expense" stroke="#ff3eb5" strokeWidth={2} dot={{ fill: '#ff3eb5' }} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </div>
       {/* Recent Transactions */}
       <div style={styles.section}>
         <div style={styles.sectionHeader}>
@@ -251,5 +291,12 @@ const styles: Record<string, React.CSSProperties> = {
   empty: {
     color: 'var(--color-text-muted)',
     fontSize: '14px',
+  },
+  chartCard: {
+    backgroundColor: 'var(--color-bg-card)',
+    border: 'var(--border-chunky-light)',
+    borderRadius: 'var(--radius-md)',
+    padding: '24px',
+    boxShadow: 'var(--shadow-card)',
   },
 };
