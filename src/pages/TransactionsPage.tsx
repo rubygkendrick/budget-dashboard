@@ -57,6 +57,8 @@ export default function TransactionsPage() {
   const [editDate, setEditDate] = useState("");
   const [editNote, setEditNote] = useState("");
 
+  
+
   useEffect(() => {
     async function fetchData() {
       try {
@@ -87,27 +89,37 @@ export default function TransactionsPage() {
     fetchData();
   }, [token]);
 
-  async function fetchTransactions() {
+    async function fetchTransactions() {
     const params = new URLSearchParams();
-    if (filterAccount) params.append("accountId", filterAccount);
-    if (filterCategory) params.append("categoryId", filterCategory);
-    if (startDate) params.append("startDate", startDate);
-    if (endDate) params.append("endDate", endDate);
+    if (filterAccount) params.append('accountId', filterAccount);
+    if (filterCategory) params.append('categoryId', filterCategory);
+    if (startDate) params.append('startDate', startDate);
+    if (endDate) params.append('endDate', endDate);
 
     try {
       const res = await fetch(
         `http://localhost:5000/api/transactions?${params}`,
         {
           headers: { Authorization: `Bearer ${token}` },
-        },
+        }
       );
       const data = await res.json();
       setTransactions(data);
     } catch {
-      console.error("Failed to fetch transactions");
+      console.error('Failed to fetch transactions');
     }
   }
 
+useEffect(() => {
+    async function applyFilters() {
+      await fetchTransactions();
+    }
+    applyFilters();
+  }, [filterAccount, filterCategory, startDate, endDate]);
+
+
+
+  
   async function handleCreate(e: React.SyntheticEvent) {
     e.preventDefault();
     setError("");
@@ -251,9 +263,6 @@ export default function TransactionsPage() {
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
           />
-          <button style={styles.button} onClick={fetchTransactions}>
-            Apply Filters
-          </button>
         </div>
 
         <h2 style={styles.heading}>My Transactions</h2>
