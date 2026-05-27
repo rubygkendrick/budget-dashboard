@@ -14,6 +14,7 @@ interface Budget {
     id: string;
     name: string;
   };
+  spent: number;
 }
 
 interface Category {
@@ -185,17 +186,17 @@ export default function BudgetsPage() {
                     <p style={styles.categoryName}>{b.category.name}</p>
                     <p style={styles.period}>{b.period}</p>
                   </div>
-                  <div style={styles.progressBarBg}>
+                 <div style={styles.progressBarBg}>
                     <div style={{
                       height: '100%',
-                      width: '0%',
+                      width: `${Math.min((b.spent / parseFloat(b.limitAmount)) * 100, 100)}%`,
                       borderRadius: 'var(--radius-pill)',
-                      backgroundColor: 'var(--color-neon-yellow)',
+                      backgroundColor: b.spent > parseFloat(b.limitAmount) ? 'var(--color-danger)' : 'var(--color-neon-yellow)',
                       transition: 'width 0.3s ease',
                     }} />
                   </div>
                   <div style={styles.cardFooter}>
-                    <p style={styles.meta}>$0 spent</p>
+                    <p style={styles.meta}>${b.spent.toFixed(2)} spent</p>
                     <p style={styles.limit}>Limit: ${parseFloat(b.limitAmount).toFixed(2)}</p>
                   </div>
                   <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>

@@ -39,7 +39,43 @@ router.get('/', requireAuth, async (req: AuthRequest, res: Response) => {
       where: { userId: req.userId! },
       include: { category: true },
     });
-    return res.json(budgets);
+
+    const budgetsWithSpending = await Promise.all(
+      budgets.map(async (budget) => {
+        const now = new Date();
+        let startDate: Date;
+        let endDate: Date;
+
+        if (budget.period === 'monthly') {
+          startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          endDate = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+        } else if (budget.period === 'yearly') {
+          startDate = new Date(now.getFullYear(), 0, 1);
+          endDate = new Date(now.getFullYear(), 11, 31);
+        } else {
+          startDate = budget.startDate || new Date(0);
+          endDate = budget.endDate || new Date();
+        }
+
+        const transactions = await prisma.transaction.findMany({
+          where: {
+            userId: req.userId!,
+            categoryId: budget.categoryId,
+            type: 'expense',
+            date: { gte: startDate, lte: endDate },
+          },
+        });
+
+        const spent = transactions.reduce(
+          (sum, t) => sum + parseFloat(String(t.amount)),
+          0
+        );
+
+        return { ...budget, spent };
+      })
+    );
+
+    return res.json(budgetsWithSpending);
   } catch {
     return res.status(500).json({ error: 'Server error' });
   }
