@@ -35,6 +35,17 @@ export default function TransactionsPage() {
   const [categories, setCategories] = useState<Category[]>([]);
 
   // new transaction form state
+  const [selectedTemplate, setSelectedTemplate] = useState("");
+  const [recurringTemplates, setRecurringTemplates] = useState<
+    {
+      id: string;
+      name: string;
+      amount: string;
+      type: string;
+      accountId: string;
+      categoryId: string | null;
+    }[]
+  >([]);
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("expense");
   const [accountId, setAccountId] = useState("");
@@ -57,12 +68,10 @@ export default function TransactionsPage() {
   const [editDate, setEditDate] = useState("");
   const [editNote, setEditNote] = useState("");
 
-  
-
   useEffect(() => {
     async function fetchData() {
       try {
-        const [txRes, accRes, catRes] = await Promise.all([
+        const [txRes, accRes, catRes, recurringRes] = await Promise.all([
           fetch("http://localhost:5000/api/transactions", {
             headers: { Authorization: `Bearer ${token}` },
           }),
@@ -72,15 +81,20 @@ export default function TransactionsPage() {
           fetch("http://localhost:5000/api/categories", {
             headers: { Authorization: `Bearer ${token}` },
           }),
+          fetch("http://localhost:5000/api/recurring", {
+            headers: { Authorization: `Bearer ${token}` },
+          }),
         ]);
-        const [txData, accData, catData] = await Promise.all([
+        const [txData, accData, catData, recurringData] = await Promise.all([
           txRes.json(),
           accRes.json(),
           catRes.json(),
+          recurringRes.json(),
         ]);
         setTransactions(txData);
         setAccounts(accData);
         setCategories(catData);
+        setRecurringTemplates(recurringData);
         if (accData.length > 0) setAccountId(accData[0].id);
       } catch {
         console.error("Failed to fetch data");
@@ -89,37 +103,34 @@ export default function TransactionsPage() {
     fetchData();
   }, [token]);
 
-    async function fetchTransactions() {
+  async function fetchTransactions() {
     const params = new URLSearchParams();
-    if (filterAccount) params.append('accountId', filterAccount);
-    if (filterCategory) params.append('categoryId', filterCategory);
-    if (startDate) params.append('startDate', startDate);
-    if (endDate) params.append('endDate', endDate);
+    if (filterAccount) params.append("accountId", filterAccount);
+    if (filterCategory) params.append("categoryId", filterCategory);
+    if (startDate) params.append("startDate", startDate);
+    if (endDate) params.append("endDate", endDate);
 
     try {
       const res = await fetch(
         `http://localhost:5000/api/transactions?${params}`,
         {
           headers: { Authorization: `Bearer ${token}` },
-        }
+        },
       );
       const data = await res.json();
       setTransactions(data);
     } catch {
-      console.error('Failed to fetch transactions');
+      console.error("Failed to fetch transactions");
     }
   }
 
-useEffect(() => {
+  useEffect(() => {
     async function applyFilters() {
       await fetchTransactions();
     }
     applyFilters();
   }, [filterAccount, filterCategory, startDate, endDate]);
 
-
-
-  
   async function handleCreate(e: React.SyntheticEvent) {
     e.preventDefault();
     setError("");
@@ -203,6 +214,26 @@ useEffect(() => {
     } catch {
       console.error("Failed to update transaction");
     }
+  }
+
+  function handleTemplateSelect(templateId: string) {
+    setSelectedTemplate(templateId);
+
+    if (!templateId) {
+      setAmount("");
+      setType("expense");
+      setAccountId(accounts.length > 0 ? accounts[0].id : "");
+      setCategoryId("");
+      return;
+    }
+
+    const template = recurringTemplates.find((t) => t.id === templateId);
+    if (!template) return;
+
+    setAmount(template.amount);
+    setType(template.type);
+    setAccountId(template.accountId);
+    setCategoryId(template.categoryId || "");
   }
 
   function getAccountName(id: string) {
@@ -372,6 +403,24 @@ useEffect(() => {
 
         <h2 style={styles.heading}>Add Transaction</h2>
         {error && <p style={styles.error}>{error}</p>}
+        {error && <p style={styles.error}>{error}</p>}
+
+        <div style={{ marginBottom: "12px" }}>
+          <select
+            style={styles.input}
+            value={selectedTemplate}
+            onChange={(e) => handleTemplateSelect(e.target.value)}
+          >
+            <option value="">
+              Auto-fill from recurring template (optional)
+            </option>
+            {recurringTemplates.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+        </div>
         <form onSubmit={handleCreate} style={styles.form}>
           <select
             style={styles.input}
