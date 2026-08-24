@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import AppTitle from "../components/AppTitle";
+import { useNavigate } from "react-router-dom";
 
 interface Account {
   id: string;
@@ -13,6 +14,7 @@ interface Account {
 
 export default function AccountsPage() {
   const { token } = useAuth();
+  const navigate = useNavigate();
   const [accounts, setAccounts] = useState<Account[]>([]);
   const [name, setName] = useState("");
   const [type, setType] = useState("checking");
@@ -151,7 +153,10 @@ export default function AccountsPage() {
                 </>
               ) : (
                 <>
-                  <div>
+                  <div
+                    onClick={() => navigate(`/accounts/${account.id}`)}
+                    style={{ ...styles.accountInfo, cursor: "pointer" }}
+                  >
                     <p style={styles.accountName}>{account.name}</p>
                     <p style={styles.accountType}>{account.type}</p>
                   </div>
@@ -340,5 +345,9 @@ const styles: Record<string, React.CSSProperties> = {
     color: "var(--color-danger)",
     fontSize: "14px",
     marginBottom: "12px",
+  },
+  accountInfo: {
+    cursor: "pointer",
+    transition: "opacity 0.2s",
   },
 };

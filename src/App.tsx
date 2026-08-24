@@ -14,6 +14,7 @@ import BudgetsPage from "./pages/BudgetsPage";
 import GoalsPage from "./pages/GoalsPage";
 import ReportsPage from "./pages/ReportsPage";
 import AIChatPage from "./pages/AIChatPage";
+import AccountDetailsPage from "./pages/AccountDetailsPage";
 
 import "./App.css";
 
@@ -50,6 +51,16 @@ function App() {
               <ProtectedRoute>
                 <Layout>
                   <AccountsPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/accounts/:accountId"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <AccountDetailsPage />
                 </Layout>
               </ProtectedRoute>
             }
