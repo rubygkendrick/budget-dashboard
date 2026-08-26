@@ -27,8 +27,8 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '40px',
     overflowY: 'auto',
   },
- content: {
-    maxWidth: '1100px',
-    width: '100%',
-  },
+ ccontent: {
+  maxWidth: '100%',
+  width: '100%',
+},
 };
