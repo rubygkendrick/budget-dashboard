@@ -50,7 +50,7 @@ export default function Sidebar() {
               onClick={() => navigate(item.path)}
               style={{
                 ...styles.navItem,
-                backgroundColor: isActive ? 'var(--color-neon-yellow)' : 'transparent',
+                backgroundColor: isActive ? 'var(--color-neon-green)' : 'transparent',
                 color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-light)',
               }}
             >
@@ -73,7 +73,7 @@ const styles: Record<string, React.CSSProperties> = {
   sidebar: {
     width: '230px',
     minHeight: '100vh',
-    backgroundColor: '#1a1a1a',
+    backgroundColor: '#ede8e0',
     display: 'flex',
     flexDirection: 'column',
     padding: '24px 16px',
@@ -105,8 +105,8 @@ const styles: Record<string, React.CSSProperties> = {
     border: 'none',
     cursor: 'pointer',
     fontFamily: 'var(--font-sans)',
-    fontSize: '15px',
-    fontWeight: 500,
+    fontSize: '20px',
+    fontWeight: 800,
     textAlign: 'left',
     width: '100%',
   },
@@ -115,13 +115,13 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
     gap: '8px',
     backgroundColor: 'transparent',
-    border: '2.5px solid var(--color-danger)',
+    border: '2px solid var(--color-danger)',
     borderRadius: 'var(--radius-sm)',
     color: 'var(--color-danger)',
     padding: '10px 14px',
     cursor: 'pointer',
     fontFamily: 'var(--font-sans)',
-    fontSize: '14px',
+    fontSize: '16px',
     marginTop: '24px',
   },
 };

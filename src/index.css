@@ -2,69 +2,72 @@
    index.css — Global tokens & base resets
    ============================================ */
 
-   @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&display=swap");
 
-   :root {
-     /* Colors */
-     --color-bg-page:          #111111;
-     --color-bg-card:          #1a1a1a;
-     --color-bg-input:         #222222;
-     --color-border:           #000000;
-   
-     --color-neon-yellow:      #ffe013;
-     --color-neon-green:       #39ff14;
-     --color-neon-pink:        #ff3eb5;
-     --color-neon-orange:      #ff6b1a;
-   
-     --color-accent:           #ffe013;
-     --color-accent-hover:     #ffd000;
-   
-     --color-text-primary:     #111111;
-     --color-text-light:       #ffffff;
-     --color-text-muted:       #888888;
-   
-     --color-success:          #39ff14;
-     --color-danger:           #ff3eb5;
-   
-     /* Typography */
-     --font-sans: 'Fredoka', 'Nunito', system-ui, sans-serif;
-     --font-mono: 'JetBrains Mono', monospace;
-   
-     /* Spacing */
-     --space-xs:  4px;
-     --space-sm:  8px;
-     --space-md:  16px;
-     --space-lg:  24px;
-     --space-xl:  40px;
-   
-     /* Shape */
-     --radius-sm:  10px;
-     --radius-md:  18px;
-     --radius-lg:  28px;
-     --radius-pill: 999px;
-   
-     /* Borders */
-     --border-chunky: 2.5px solid #000000;
-     --border-chunky-light: 2.5px solid #333333;
-   
-     /* Shadows */
-     --shadow-card:   4px 4px 0px #000000;
-     --shadow-btn:    3px 3px 0px #000000;
-     --shadow-input:  2px 2px 0px #000000;
-   
-     /* Transitions */
-     --transition-fast: 100ms ease;
-     --transition-base: 200ms ease;
-   }
-   
-   *, *::before, *::after {
-     box-sizing: border-box;
-   }
-   
-   body {
-     margin: 0;
-     background-color: var(--color-bg-page);
-     color: var(--color-text-light);
-     font-family: var(--font-sans);
-     -webkit-font-smoothing: antialiased;
-   }
+:root {
+  /* Colors */
+  --color-bg-page: #f5f1ed;
+  --color-bg-card: #f5f1ed;
+  --color-bg-input: #ffffff;
+  --color-border: #d4cec7;
+
+  --color-neon-yellow: #3c1b0f;
+  --color-neon-green: #6b8859;
+  --color-neon-pink: #7e2625;
+  --color-neon-orange: #8b6f47;
+
+  --color-accent: #6b8859;
+  --color-accent-hover: #5a7649;
+
+  --color-text-primary: #1a1a1a;
+  --color-text-light: #1a1a1a;
+  --color-text-muted: #6b6b6b;
+
+  --color-success: #6b8859;
+  --color-danger: #7e2625;
+
+  /* Typography */
+  --font-sans: "Crimson Text", serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* Borders */
+  --border-chunky: 2px solid #3c1b0f;
+  --border-chunky-light: 2px solid #d4cec7;
+
+  /* Shadows */
+  --shadow-card: 2px 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-btn: 2px 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-input: 1px 1px 4px rgba(0, 0, 0, 0.05);
+
+  /* Transitions */
+  --transition-fast: 100ms ease;
+  --transition-base: 200ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-light);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  -webkit-font-smoothing: antialiased;
+}

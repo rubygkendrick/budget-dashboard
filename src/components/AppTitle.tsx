@@ -1,8 +1,8 @@
 // Reusable app title component that displays the 'budget dashboard' 
-// heading with alternating neon colors.
+// heading with alternating colors.
 const titleColors = [
   'var(--color-neon-yellow)',
-  '#ffffff',
+  'var(--color-neon-orange)',
   'var(--color-neon-green)',
   'var(--color-neon-pink)',
 ];

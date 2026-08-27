@@ -100,29 +100,30 @@ export default function ReportsPage() {
         <div style={styles.chartCard}>
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={incomeExpenses}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-              <XAxis dataKey="month" stroke="#888" />
-              <YAxis stroke="#888" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#d4cec7" />
+              <XAxis dataKey="month" stroke="#6b6b6b" />
+              <YAxis stroke="#6b6b6b" />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#1a1a1a",
-                  border: "1px solid #333",
+                  backgroundColor: "#f5f1ed",
+                  border: "1px solid #d4cec7",
+                  color: "#1a1a1a",
                 }}
               />
               <Legend />
               <Line
                 type="monotone"
                 dataKey="income"
-                stroke="#39ff14"
+                stroke="#6b8859"
                 strokeWidth={2}
-                dot={{ fill: "#39ff14" }}
+                dot={{ fill: "#6b8859" }}
               />
               <Line
                 type="monotone"
                 dataKey="expense"
-                stroke="#ff3eb5"
+                stroke="#7e2625"
                 strokeWidth={2}
-                dot={{ fill: "#ff3eb5" }}
+                dot={{ fill: "#7e2625" }}
               />
             </LineChart>
           </ResponsiveContainer>
