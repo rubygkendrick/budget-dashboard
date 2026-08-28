@@ -23,7 +23,6 @@ const navItems = [
   { label: 'Goals', path: '/goals', icon: Target },
   { label: 'Recurring', path: '/recurring', icon: RefreshCw },
   { label: 'Reports', path: '/reports', icon: BarChart2 },
-  { label: 'AI Chat', path: '/ai-chat', icon: MessageSquare },
 ];
 
 export default function Sidebar() {

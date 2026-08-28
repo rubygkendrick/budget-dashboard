@@ -30,6 +30,15 @@ A full-stack personal budgeting application for tracking transactions, managing 
 
 ---
 
+## Note: AI Chat Feature Removed
+
+I initially implemented an AI financial assistant powered by Claude to add intelligent insights to the app. However, I decided to remove it because I'm building this app for personal use with real financial data, and I wasn't comfortable sending sensitive information to external APIs. Data privacy and security matter, especially with financial information.
+
+Future iterations could implement this with:
+- On-device LLM (Ollama)
+- Data anonymization/aggregation
+- Explicit user consent and privacy disclaimers
+
 ## Features
 
 - User authentication — register, login, logout, update profile
@@ -40,7 +49,6 @@ A full-stack personal budgeting application for tracking transactions, managing 
 - Budget limits per category with progress tracking
 - Savings goals with progress bars and achieved status
 - Reports — income vs expenses chart, spending by category pie chart, account balance history
-- AI financial assistant — powered by Claude, answers questions based on your real financial data
 - Protected routes — all authenticated pages require a valid JWT
 
 ---
@@ -137,7 +145,6 @@ Create `backend/.env`:
 PORT=5000
 DATABASE_URL="postgresql://user:password@localhost:5432/budget_app"
 JWT_SECRET=your_secret_key
-ANTHROPIC_API_KEY=your_anthropic_api_key
 ```
 
 Never commit `.env` to version control.
@@ -158,4 +165,3 @@ Never commit `.env` to version control.
 10. Goals — savings goals with progress tracking and achieved status
 11. Reports — income vs expenses, spending by category, balance history charts
 12. Navigation — sidebar with Lucide icons and active state highlighting
-13. AI Assistant — Claude-powered chat with real financial data context

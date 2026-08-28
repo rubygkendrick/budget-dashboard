@@ -13,7 +13,6 @@ import RecurringPage from "./pages/RecurringPage";
 import BudgetsPage from "./pages/BudgetsPage";
 import GoalsPage from "./pages/GoalsPage";
 import ReportsPage from "./pages/ReportsPage";
-import AIChatPage from "./pages/AIChatPage";
 import AccountDetailsPage from "./pages/AccountDetailsPage";
 
 import "./App.css";
@@ -125,16 +124,7 @@ function App() {
               </ProtectedRoute>
             }
           />
-          <Route
-            path="/ai-chat"
-            element={
-              <ProtectedRoute>
-                <Layout>
-                  <AIChatPage />
-                </Layout>
-              </ProtectedRoute>
-            }
-          />
+
           <Route path="*" element={<Navigate to="/dashboard" />} />
         </Routes>
       </BrowserRouter>
