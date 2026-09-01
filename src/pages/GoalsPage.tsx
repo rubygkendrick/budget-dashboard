@@ -272,7 +272,7 @@ const styles: Record<string, React.CSSProperties> = {
     width: '100%',
   },
   heading: {
-    fontSize: '20px',
+    fontSize: '24px',
     fontWeight: 'bold',
     marginBottom: '16px',
     marginTop: '32px',
@@ -305,7 +305,7 @@ const styles: Record<string, React.CSSProperties> = {
   goalName: {
     fontWeight: 'bold',
     margin: 0,
-    fontSize: '16px',
+    fontSize: '20px',
     display: 'flex',
     alignItems: 'center',
     gap: '8px',
@@ -315,13 +315,13 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#111111',
     borderRadius: 'var(--radius-pill)',
     padding: '2px 8px',
-    fontSize: '11px',
+    fontSize: '20px',
     fontWeight: 'bold',
   },
   amounts: {
     color: 'var(--color-neon-green)',
     fontWeight: 'bold',
-    fontSize: '14px',
+    fontSize: '20px',
     margin: 0,
     whiteSpace: 'nowrap',
   },
@@ -334,7 +334,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   meta: {
     color: 'var(--color-text-muted)',
-    fontSize: '13px',
+    fontSize: '20px',
     margin: 0,
   },
   editForm: {
@@ -353,7 +353,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 'var(--radius-sm)',
     padding: '12px 16px',
     color: 'var(--color-text-light)',
-    fontSize: '14px',
+    fontSize: '20px',
     outline: 'none',
     fontFamily: 'var(--font-sans)',
     width: '100%',
@@ -364,7 +364,7 @@ const styles: Record<string, React.CSSProperties> = {
     border: 'var(--border-chunky)',
     borderRadius: 'var(--radius-sm)',
     padding: '12px',
-    fontSize: '15px',
+    fontSize: '20px',
     fontWeight: 'bold',
     cursor: 'pointer',
     marginTop: '8px',
@@ -380,7 +380,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '4px 10px',
     cursor: 'pointer',
     fontFamily: 'var(--font-sans)',
-    fontSize: '12px',
+    fontSize: '20px',
   },
   deleteButton: {
     backgroundColor: 'transparent',
@@ -390,15 +390,15 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '4px 10px',
     cursor: 'pointer',
     fontFamily: 'var(--font-sans)',
-    fontSize: '12px',
+    fontSize: '20px',
   },
   empty: {
     color: 'var(--color-text-muted)',
-    fontSize: '14px',
+    fontSize: '20px',
   },
   error: {
     color: 'var(--color-danger)',
-    fontSize: '14px',
+    fontSize: '20px',
     marginBottom: '12px',
   },
 };

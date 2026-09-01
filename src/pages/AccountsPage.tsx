@@ -248,7 +248,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   heading: {
     color: "var(--color-text-light)",
-    fontSize: "20px",
+    fontSize: "24px",
     fontWeight: "bold",
     marginBottom: "16px",
   },
@@ -277,14 +277,14 @@ const styles: Record<string, React.CSSProperties> = {
   },
   accountType: {
     color: "var(--color-text-muted)",
-    fontSize: "13px",
+    fontSize: "24px",
     margin: 0,
     textTransform: "capitalize",
   },
   balance: {
     color: "var(--color-neon-green)",
     fontWeight: "bold",
-    fontSize: "18px",
+    fontSize: "20px",
     margin: 0,
   },
   form: {
@@ -298,7 +298,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: "var(--radius-sm)",
     padding: "12px 16px",
     color: "var(--color-text-light)",
-    fontSize: "14px",
+    fontSize: "20px",
     outline: "none",
     fontFamily: "var(--font-sans)",
     width: "100%",
@@ -309,7 +309,7 @@ const styles: Record<string, React.CSSProperties> = {
     border: "var(--border-chunky)",
     borderRadius: "var(--radius-sm)",
     padding: "12px",
-    fontSize: "15px",
+    fontSize: "20px",
     fontWeight: "bold",
     cursor: "pointer",
     marginTop: "8px",
@@ -325,7 +325,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: "6px 12px",
     cursor: "pointer",
     fontFamily: "var(--font-sans)",
-    fontSize: "13px",
+    fontSize: "20px",
   },
   deleteButton: {
     backgroundColor: "transparent",
@@ -335,15 +335,15 @@ const styles: Record<string, React.CSSProperties> = {
     padding: "6px 12px",
     cursor: "pointer",
     fontFamily: "var(--font-sans)",
-    fontSize: "13px",
+    fontSize: "20px",
   },
   empty: {
     color: "var(--color-text-muted)",
-    fontSize: "14px",
+    fontSize: "20px",
   },
   error: {
     color: "var(--color-danger)",
-    fontSize: "14px",
+    fontSize: "20px",
     marginBottom: "12px",
   },
   accountInfo: {
