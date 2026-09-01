@@ -30,7 +30,7 @@
   
   .transaction-header__title {
     font-family: var(--font-sans);
-    font-size: 2rem;
+    font-size:24px;
     font-weight: 700;
     color: var(--color-text-primary);
     letter-spacing: -0.01em;
@@ -39,7 +39,7 @@
   }
   
   .transaction-header__subtitle {
-    font-size: 0.95rem;
+    font-size: 24px;
     font-weight: 400;
     color: #444444;
     margin: 0;
@@ -69,7 +69,7 @@
   
   .form-field__input {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 20px;
     font-weight: 500;
     color: var(--color-text-primary);
     background: #ffffff;
@@ -94,7 +94,7 @@
   
   .form-field__input--amount {
     font-family: var(--font-mono);
-    font-size: 1.3rem;
+    font-size: 20px;
     font-weight: 600;
   }
   
@@ -114,7 +114,7 @@
   }
   
   .form-field__error {
-    font-size: 0.75rem;
+    font-size: 20px;
     color: #cc0000;
     font-weight: 600;
   }
@@ -130,7 +130,7 @@
   /* --- Button --- */
   .transaction-btn {
     font-family: var(--font-sans);
-    font-size: 1.1rem;
+    font-size: 20px;
     font-weight: 700;
     text-transform: lowercase;
     color: var(--color-text-primary);
@@ -168,7 +168,7 @@
     padding: 10px var(--space-md);
     border-radius: var(--radius-sm);
     border: var(--border-chunky);
-    font-size: 0.875rem;
+    font-size: 20px;
     font-weight: 600;
     text-transform: lowercase;
     margin-top: var(--space-sm);
@@ -203,7 +203,7 @@
   .transaction-list__title {
     text-align: left;
     margin: 0 0 16px 24px;
-    font-size: 1.3rem;
+    font-size: 24px;
     font-weight: 600;
   }
   
@@ -214,7 +214,7 @@
     padding: 12px 40px;
     gap: 50px; /* add this — stops columns from touching */
     border-bottom: 1px solid #ffffff;
-    font-size: 1rem;
+    font-size: 24px;
     background: #ffffff;
     color: var(--color-text-primary);
   }

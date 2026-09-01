@@ -240,7 +240,7 @@ const styles: Record<string, React.CSSProperties> = {
     width: "100%",
   },
   heading: {
-    fontSize: "20px",
+    fontSize: "24px",
     fontWeight: "bold",
     marginBottom: "16px",
     marginTop: "32px",
@@ -273,22 +273,22 @@ const styles: Record<string, React.CSSProperties> = {
   transferLabel: {
     fontWeight: "bold",
     margin: 0,
-    fontSize: "15px",
+    fontSize: "20px",
   },
   meta: {
     color: "var(--color-text-muted)",
-    fontSize: "13px",
+    fontSize: "20px",
     margin: 0,
     marginTop: "4px",
   },
   amount: {
     color: "var(--color-neon-green)",
     fontWeight: "bold",
-    fontSize: "16px",
+    fontSize: "20px",
     margin: 0,
   },
   empty: {
     color: "var(--color-text-muted)",
-    fontSize: "14px",
+    fontSize: "20px",
   },
 };
