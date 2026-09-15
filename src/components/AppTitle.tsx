@@ -1,5 +1,7 @@
 // Reusable app title component that displays the 'budget dashboard' 
 // heading with alternating colors.
+
+import { useAuth } from "../context/AuthContext";
 const titleColors = [
   'var(--color-neon-yellow)',
   'var(--color-neon-orange)',
@@ -8,16 +10,17 @@ const titleColors = [
 ];
 
 export default function AppTitle() {
+  const { user } = useAuth();
+
   return (
     <h1 style={{
       fontFamily: 'var(--font-sans)',
       fontSize: '3rem',
       fontWeight: 700,
-      textTransform: 'lowercase',
       letterSpacing: '0.02em',
       margin: 0,
     }}>
-      {'budget dashboard'.split('').map((char, i) => (
+      {(`Welcome back, ${user?.name ?? ''}!`).split('').map((char, i) => (
         <span key={i} style={{ color: titleColors[i % 4] }}>
           {char === ' ' ? '\u00A0' : char}
         </span>

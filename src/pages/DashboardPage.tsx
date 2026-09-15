@@ -74,8 +74,7 @@ export default function DashboardPage() {
       <AppTitle />
 
       <div style={styles.welcome}>
-        <h2 style={styles.welcomeText}>Welcome back, {user?.name}!</h2>
-        <p style={styles.subtitle}>Here's your financial overview.</p>
+        <h2 style={styles.subtitle}>Here's your financial overview.</h2>
       </div>
 
       {/* Summary Cards */}

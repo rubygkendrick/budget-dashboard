@@ -37,8 +37,6 @@ export default function Sidebar() {
 
   return (
     <aside style={styles.sidebar}>
-      <h1 style={styles.logo}>Budget Dashboard</h1>
-
       <nav style={styles.nav}>
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
