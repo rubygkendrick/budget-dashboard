@@ -237,8 +237,7 @@ const styles: Record<string, React.CSSProperties> = {
     backgroundColor: "var(--color-bg-page)",
     display: "flex",
     flexDirection: "column",
-    alignItems: "center",
-    paddingTop: "40px",
+    alignItems: "left",
     gap: "24px",
   },
   content: {

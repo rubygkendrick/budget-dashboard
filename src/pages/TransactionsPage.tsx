@@ -519,7 +519,6 @@ const styles: Record<string, React.CSSProperties> = {
     backgroundColor: "var(--color-bg-page)",
     display: "flex",
     flexDirection: "column",
-    paddingTop: "40px",
     paddingBottom: "40px",
     gap: "40px",
   },
